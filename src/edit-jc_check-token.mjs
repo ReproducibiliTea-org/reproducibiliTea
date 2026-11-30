@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './lib/runtime-deps.mjs';
 import tokens from './lib/tokens.js';
 import envDiagnostics from './lib/env-diagnostics.js';
 

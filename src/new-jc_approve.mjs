@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './lib/runtime-deps.mjs';
 import tokens from './lib/tokens.js';
 import mailer from './lib/mailer.js';
 import htmlEscape from './lib/html-escape.js';

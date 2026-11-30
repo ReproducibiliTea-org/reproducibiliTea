@@ -6,7 +6,8 @@
  * @param {{apiKey: string, domain: string, from: string, to: string, cc?: string, bcc?: string, replyTo?: string, subject: string, html: string}} opts
  */
 async function sendEmail(opts) {
-    const Mailgun = require('mailgun.js');
+    // Dynamic import (not require) so Netlify's bundler traces and ships mailgun.js; see runtime-deps.mjs.
+    const { default: Mailgun } = await import('mailgun.js');
     const mailgun = new Mailgun(FormData);
     const mg = mailgun.client({ username: 'api', key: opts.apiKey, url: 'https://api.eu.mailgun.net' });
 

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './lib/runtime-deps.mjs';
 import crypto from 'node:crypto';
 import jcValidation from './lib/jc-validation.js';
 import jcIntegrations from './lib/jc-integrations.js';
