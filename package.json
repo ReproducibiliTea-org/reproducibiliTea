@@ -7,13 +7,21 @@
     "serve": "netlify dev"
   },
   "dependencies": {
+    "diacritic": "0.0.2",
     "mailgun.js": "^12.5.0",
+    "node-fetch": "^2.6.7",
     "yaml": "^2.8.3"
   },
   "devDependencies": {
-    "diacritic": "0.0.2",
     "dotenv": "^8.6.0",
+<<<<<<< Updated upstream
     "netlify-cli": "^27.20.0",
     "node-fetch": "^2.6.7"
+||||||| Stash base
+    "netlify-cli": "^27.5.0",
+    "node-fetch": "^2.6.7"
+=======
+    "netlify-cli": "^27.5.0"
+>>>>>>> Stashed changes
   }
 }
