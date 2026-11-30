@@ -329,6 +329,11 @@ footer.site-footer .footer-col-2 img {
     }
 }
 
+#tools-for-organizers + ul a:link,
+#tools-for-organizers + ul a:visited {
+    color: var(--color-rpt-primary);
+}
+
 /* Resource guide headings sit below the standard page title. */
 .post-content h2#reproducibilitea-zotero-library,
 .post-content h2#sharing-your-club-outputs-on-knowledge-commons {
