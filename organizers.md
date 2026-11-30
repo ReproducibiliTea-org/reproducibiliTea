@@ -26,4 +26,4 @@ Ready to get started? [Register your journal club](/join-reproducibiliTea.html) 
 - [Share your journal club resources](/Zotero-group/#sharing-your-club-outputs-on-knowledge-commons) — share or archive your club’s materials on Knowledge Commons.
 - [Edit your journal club](/edit-jc.html) — request a link to update your journal club's details.
 - [Advertise your club](/card/) — add an event to the calendar, promote it on social media, or make a meeting card.
-- **Code of Conduct** — [Global ReproducibiliTea Code of Conduct](https://docs.google.com/document/d/1o5g29LjSt3jIkId3bfwg6OMykTvBfeJYPz6aJbxxGdM) and [optional template for local journal clubs](https://docs.google.com/document/d/1xTQ1rvk2MEFvKlKEX5ZjEerMsZFtBwt0hcBHnm3EjI8/edit?usp=sharing).
+- Code of Conduct — [Global ReproducibiliTea Code of Conduct](https://docs.google.com/document/d/1o5g29LjSt3jIkId3bfwg6OMykTvBfeJYPz6aJbxxGdM) and [optional template for local journal clubs](https://docs.google.com/document/d/1xTQ1rvk2MEFvKlKEX5ZjEerMsZFtBwt0hcBHnm3EjI8/edit?usp=sharing).
