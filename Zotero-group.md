@@ -13,6 +13,7 @@ You can use the shared Zotero library to find and share papers for discussion. Y
 
 - [ReproducibiliTea Zotero Library](#reproducibilitea-zotero-library)
 - [Sharing your club outputs on Knowledge Commons](#sharing-your-club-outputs-on-knowledge-commons)
+<br><br>
 
 ## ReproducibiliTea Zotero Library
 
@@ -50,6 +51,7 @@ Zotero is free for basic use, open source (unlike Mendeley) and has good integra
 If you want to use Zotero as your own reference manager, in addition to using it to organise your club's papers, you can use the same account you just created and put items in your personal library. If you download the desktop client you'll see the ReproducibiliTea Library listed as a 'group library' below your personal one. It syncs automatically so you'll always be up to date. 
 
 {% include image.html url="blog/zotero-group.jpg" alt="ReproducibiliTea Zotero group" description="The homepage for the group library." %}
+<br><br>
 
 ## Sharing your club outputs on Knowledge Commons
 
