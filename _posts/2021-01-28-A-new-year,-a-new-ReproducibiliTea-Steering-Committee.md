@@ -20,17 +20,23 @@ Jan is a cognitive Psychologist and Doctoral Candidate in Computer Science at th
 
 {% include image.html url="blog/jan.png" alt="Jan Vornhagen" description="" %}
 
+<br>
+
 Alexa von Hagen [@alexavonhagen](https://twitter.com/alexavonhagen)
 
 Alexa is currently a postdoc in the field of school psychology at Goethe University Frankfurt in Germany. Alexa first started with ReproT Singapore last year, but am now contributing to Frankfurt ReproT.
 
 {% include image.html url="blog/alexa.png" alt="Alexa von Hagen" description="" %}
 
+<br>
+
 William Ngiam [@will_ngiam](https://twitter.com/will_ngiam)
 
 William is a postdoc in the Department of Psychology at the University of Chicago, where he started and co-organizes the ReproducibiliTea journal club!
 
 {% include image.html url="blog/william.png" alt="William Ngiam" description="" %}
+
+<br>
 
 **And, our new committee chair:**
 
@@ -42,6 +48,8 @@ He started ReproducibiliTea with Sophia and Amy, and also founded the Framework 
 
 {% include image.html url="blog/sam.png" alt="Sam Parsons" description="" %}
 
+<br>
+
 **And, give a ‘welcome back’ to our returning members:**
 
 Matt Jaquiery [@MJaquiery](https://twitter.com/MJaquiery)
@@ -51,6 +59,8 @@ He manages the Oxford Experimental Psychology ReproducibiliTea and does a bunch 
 
 {% include image.html url="blog/matt.png" alt="Matt Jaquiery" description="" %}
 
+<br>
+
 Sophia Crüwell [@cruwelli](https://twitter.com/cruwelli)
 
 Sophia is a PhD student in Philosophy of Science at the University of Cambridge, working on conceptual issues of the replication crisis and also working on empirical metaresearch projects with METRIC-B in Berlin.
@@ -58,10 +68,14 @@ Sophia started the ReproducibiliTea journal clubs at Oxford (with Sam & Amy), Am
 
 {% include image.html url="blog/sophia.png" alt="Sophia Crüwell" description="" %}
 
+<br>
+
 Katie
 
 Katie is a PhD student in metaresearch at the University of Bristol. 
 She is deputy lead at the University of Bristol Reproducibility, and is responsible for the ReproducibiliTea blog.  
+
+<br>
 
 # Reflections
 
