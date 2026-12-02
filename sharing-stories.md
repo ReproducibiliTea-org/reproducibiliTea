@@ -5,7 +5,7 @@ title:  "Sharing Stories"
 
 
 <br>
-This section includes case studies, blog posts, etc. by ReproducibiliTea organisers.
+Explore a collection of articles, talks, posters, interviews, and other resources published elsewhere, featuring experiences and reflections from ReproducibiliTea journal clubs around the world.
 <br><br>
 
 2026
