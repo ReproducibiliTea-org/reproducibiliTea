@@ -20,12 +20,15 @@ Helena received her PhD in psychology from the University of Cambridge where she
 
 {% include image.html url="blog/Helena.png" alt="Helena Gellersen" description="" %}
 
+<br>
+
 Paulina Manduch [(on LinkedIn)](https://www.linkedin.com/in/paulinamanduch/)
 
 Paulina is a psychology student at the SWPS University in Warsaw, Poland, working on her master’s thesis on creativity and memory. Paulina is the chair of the Open Science Society at her university and she co-organises online ReproducibiliTea meetings in the Polish language.
 
 {% include image.html url="blog/Paulina.png" alt="Helena Gellersen" description="" %}
 
+<br>
 
 **And, our new committee chair:**
 
@@ -37,6 +40,8 @@ Jan is a cognitive Psychologist and PhD fellow at the IT university Copenhagen, 
 
 {% include image.html url="blog/jan.png" alt="Jan Vornhagen" description="" %}
 
+<br>
+
 **And, give a warm ‘welcome back’ to our returning members:**
 
 Sophia Crüwell [@cruwelli](https://twitter.com/cruwelli)
@@ -46,6 +51,8 @@ Sophia started the ReproducibiliTea journal clubs at Oxford (with Sam & Amy), Am
 
 {% include image.html url="blog/sophia.png" alt="Sophia Crüwell" description="" %}
 
+<br>
+
 Matt Jaquiery [@MJaquiery](https://twitter.com/MJaquiery)
 
 Matt is a Research Software Engineer at the University of Oxford. He completed a DPhil in Experimental Psychology in January 2023.
@@ -53,6 +60,7 @@ Matt manged the Oxford Experimental Psychology ReproducibiliTea while a DPhil st
 
 {% include image.html url="blog/matt.png" alt="Matt Jaquiery" description="" %}
 
+<br>
 
 William Ngiam [@will_ngiam](https://twitter.com/will_ngiam)
 
@@ -60,6 +68,7 @@ William is a postdoc in the Department of Psychology at the University of Chicag
 
 {% include image.html url="blog/william.png" alt="William Ngiam" description="" %}
 
+<br>
 
 Sam Parsons [@sam_d_parsons](https://twitter.com/Sam_D_Parsons)
 
@@ -67,6 +76,7 @@ Sam is a Postdoctoral Research Fellow at the Donders Institute for Brain, Cognit
 
 {% include image.html url="blog/sam.png" alt="Sam Parsons" description="" %}
 
+<br>
 
 # The coming year
 
