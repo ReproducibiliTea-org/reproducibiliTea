@@ -1,0 +1,117 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { lookupUser, callKCWorks, collectionSlug } = require('./kcworks');
+
+process.env.KCWORKS_API = 'https://kc.test/api';
+process.env.KCWORKS_TOKEN = 'tok';
+process.env.KCWORKS_PARENT_ID = 'parent-uuid';
+
+const ME = { id: '65554', username: 'mdjaquiery', profile: { display_name: 'Jaquiery, Matt' } };
+
+/**
+ * Stub global fetch with a route table: { 'GET /users?...': [status, body] }
+ * (or a function returning [status, body], for routes whose answer changes).
+ * Records every call so tests can assert on what was sent.
+ */
+function stubFetch(t, routes) {
+    const calls = [];
+    t.mock.method(globalThis, 'fetch', async (url, opts = {}) => {
+        const key = `${opts.method || 'GET'} ${url.replace('https://kc.test/api', '')}`;
+        calls.push({ key, body: opts.body && JSON.parse(opts.body), auth: opts.headers?.Authorization });
+        const route = routes[key];
+        if (!route) throw new Error(`unexpected fetch: ${key}`);
+        const [status, body] = typeof route === 'function' ? route() : route;
+        return { ok: status < 300, status, statusText: String(status), json: async () => body, text: async () => JSON.stringify(body) };
+    });
+    return calls;
+}
+
+const userSearch = u => `GET /users?q=${encodeURIComponent(`username:"${u}"`)}`;
+
+test('lookupUser returns id and display name for an exact username match', async t => {
+    const calls = stubFetch(t, { [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }] });
+    assert.deepEqual(await lookupUser('mdjaquiery'), { id: '65554', displayName: 'Jaquiery, Matt' });
+    assert.equal(calls[0].auth, 'Bearer tok');
+});
+
+test('lookupUser ignores fuzzy matches and returns null when nothing matches exactly', async t => {
+    stubFetch(t, { [userSearch('mdj')]: [200, { hits: { hits: [ME] } }] });
+    assert.equal(await lookupUser('mdj'), null);
+});
+
+test('lookupUser matches usernames case-insensitively', async t => {
+    stubFetch(t, { [userSearch('MDJaquiery')]: [200, { hits: { hits: [ME] } }] });
+    assert.equal((await lookupUser('MDJaquiery')).id, '65554');
+});
+
+test('collectionSlug prefixes the jcid', () => {
+    assert.equal(collectionSlug('oxford'), 'reproducibilitea-oxford');
+});
+
+test('callKCWorks returns null when no username was given', async () => {
+    assert.equal(await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: '' }), null);
+});
+
+test('callKCWorks warns and does nothing else when the user cannot be found', async t => {
+    const calls = stubFetch(t, { [userSearch('nobody')]: [200, { hits: { hits: [] } }] });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'nobody' });
+    assert.equal(out.status, 'Warning');
+    assert.equal(out.kcworksSlug, undefined);
+    assert.equal(calls.length, 1);
+});
+
+test('callKCWorks creates a missing subcollection under the parent, then invites the user as manager', async t => {
+    // The slug lookup 404s until the join-request has created the collection.
+    let created = false;
+    const calls = stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
+        'POST /communities/parent-uuid/actions/join-request': () => { created = true; return [201, {}]; },
+        'POST /communities/child-uuid/invitations': [204, {}]
+    });
+
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+
+    assert.equal(out.status, 'Okay', out.details.join('\n'));
+    assert.equal(out.kcworksSlug, 'reproducibilitea-oxford');
+    const join = calls.find(c => c.key.endsWith('/join-request'));
+    assert.deepEqual(join.body, { community: { title: 'ReproducibiliTea Oxford', slug: 'reproducibilitea-oxford' } });
+    const invite = calls.find(c => c.key.endsWith('/invitations'));
+    assert.deepEqual(invite.body.members, [{ type: 'user', id: '65554' }]);
+    assert.equal(invite.body.role, 'manager');
+});
+
+test('callKCWorks reuses an existing subcollection and only invites', async t => {
+    const calls = stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': [200, { id: 'child-uuid' }],
+        'POST /communities/child-uuid/invitations': [204, {}]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Okay');
+    assert.equal(out.kcworksSlug, 'reproducibilitea-oxford');
+    assert.ok(!calls.some(c => c.key.endsWith('/join-request')));
+});
+
+test('callKCWorks reports a failed invite as a warning but keeps the collection slug', async t => {
+    stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': [200, { id: 'child-uuid' }],
+        'POST /communities/child-uuid/invitations': [400, { message: 'already a member' }]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Warning');
+    assert.equal(out.kcworksSlug, 'reproducibilitea-oxford');
+    assert.match(out.details.join(' '), /already a member/);
+});
+
+test('callKCWorks reports a failed collection creation as an error', async t => {
+    stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': [404, {}],
+        'POST /communities/parent-uuid/actions/join-request': [403, { message: 'nope' }]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Error');
+    assert.equal(out.kcworksSlug, undefined);
+});

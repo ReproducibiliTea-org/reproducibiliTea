@@ -157,6 +157,13 @@ function checkForm(e, allowEmpty = false) {
         markBad(elm, "Field contains invalid characters.");
     }
 
+    // Server-side check matching (KCWorks username rule)
+    elm = form.querySelector('#kcUser');
+    if(elm && elm.value && !/^[a-zA-Z][a-zA-Z0-9_-]{2,255}$/.test(elm.value)) {
+        okay = false;
+        markBad(elm, "Knowledge Commons usernames start with a letter and contain only letters, numbers, - and _.");
+    }
+
     elm = form.querySelector('#email');
     if(!/\S+@\S+/i.test(elm.value) && !(!elm.value && allowEmpty)) {
         okay = false;
@@ -254,5 +261,34 @@ async function submitForm(e) {
 
     } catch (error) {
         console.log(error);
+    }
+}
+
+/**
+ * Optional check that a Knowledge Commons username exists, so organisers can
+ * catch typos before submitting. Shows who we found, or why we didn't.
+ */
+async function checkKCUser() {
+    const username = document.getElementById('kcUser').value.trim();
+    const status = document.getElementById('kcUserStatus');
+    if(!username) {
+        status.textContent = '';
+        return;
+    }
+    status.textContent = 'Checking…';
+    try {
+        const r = await fetch(`/api/v1/kc-user_check?username=${encodeURIComponent(username)}`);
+        const body = await r.json();
+        if(r.ok) {
+            status.textContent = `✓ Found ${body.displayName}`;
+        } else if(body.error === 'invalid-username') {
+            status.textContent = 'That doesn\'t look like a Knowledge Commons username: they start with a letter and contain only letters, numbers, - and _.';
+        } else if(body.error === 'not-found') {
+            status.textContent = 'We couldn\'t find that user. Please check the spelling, and make sure you have a Knowledge Commons account.';
+        } else {
+            status.textContent = 'We couldn\'t check right now. You can still submit; we\'ll let you know if we can\'t find the user.';
+        }
+    } catch(e) {
+        status.textContent = 'We couldn\'t check right now. You can still submit; we\'ll let you know if we can\'t find the user.';
     }
 }

@@ -92,3 +92,14 @@ test('checkData does not require or check an authCode field', () => {
   const data = cleanData(validData());
   assert.ok(!('authCode' in data) || checkData(data) === null);
 });
+
+test('checkData accepts a blank or well-formed KC username', () => {
+  assert.equal(checkData(cleanData(validData())), null);
+  assert.equal(checkData(cleanData(validData({ kcUser: ' mdjaquiery ' }))), null);
+});
+
+test('checkData rejects a KC username that KCWorks could not have issued', () => {
+  for (const kcUser of ['65554', 'a b', 'x@y', 'ab']) {
+    assert.match(checkData(cleanData(validData({ kcUser }))), /Knowledge Commons username/);
+  }
+});

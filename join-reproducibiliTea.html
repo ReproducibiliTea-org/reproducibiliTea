@@ -59,6 +59,16 @@ layout: default
                     <p>Your Zotero API number is a little tricky to find, but we'll explain how you find it on the form in Step 3.</p>
                 </td>
             </tr>
+            <tr>
+                <td>
+                    <a href="https://works.hcommons.org/" target="_blank">
+                        Knowledge Commons Works <sup><i class="fas fa-external-link-square-alt"></i></sup></a>
+                </td>
+                <td>
+                    <p>Knowledge Commons Works is an open repository where journal clubs can share their materials (slides, reading lists, recordings). We'll create a collection for your journal club inside the main ReproducibiliTea collection and invite you to manage it.</p>
+                    <p><strong>To be invited you need a <a href="https://hcommons.org/" target="_blank">Knowledge Commons account <sup><i class="fas fa-external-link-square-alt"></i></sup></a></strong>. Please create one before filling in the form, then give us your username in Step 3.</p>
+                </td>
+            </tr>
             </tbody>
         </table>
         <p class="jump"><a href="#joinForm"><i class="fas fa-chevron-down"></i> Sign up <i class="fas fa-chevron-down"></i></a></p>
@@ -551,6 +561,26 @@ You might want to describe what you hope to achieve, how often you plan to meet,
                     <input type="text" id="zoteroUser" name="zoteroUser" placeholder="20048242" />
                 </div>
 
+                <div class="row" id="kcUserRow">
+                    <div class="labels">
+                        <label for="kcUser"><a href="https://works.hcommons.org/">Knowledge Commons</a> username</label>
+                        <div class="label-details">
+                            <p>We'll create a collection for your journal club on <a href="https://works.hcommons.org/">Knowledge Commons Works</a> and invite this person to manage it. They'll need to accept the invitation from their Knowledge Commons Works requests inbox.</p>
+                            <p id="kcExisting" hidden>Your journal club already has a collection; this person will be invited as an additional manager.</p>
+                            <p>You need a <a href="https://hcommons.org/" target="_blank">Knowledge Commons account</a> first. You can press <strong>Check</strong> to make sure we can find it.</p>
+                            <ul>
+                                <li class="private">This will only be used for inviting you to the collection. It will not be saved.</li>
+                                <li class="is-mandatory">This field is optional.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="kc-user">
+                        <input type="text" id="kcUser" name="kcUser" placeholder="goodscholar" oninput="document.getElementById('kcUserStatus').textContent = ''" />
+                        <button type="button" onclick="checkKCUser()">Check</button>
+                        <p id="kcUserStatus" aria-live="polite"></p>
+                    </div>
+                </div>
+
             </fieldset>
 
             <fieldset class="submission">
@@ -674,6 +704,8 @@ You might want to describe what you hope to achieve, how often you plan to meet,
             form.querySelector('#osf').value = data.osf;
         if(data.signup)
             form.querySelector('#signup').value = data.signup;
+        if(data.kcworks && !/^\W*$/.test(data.kcworks))
+            document.getElementById('kcExisting').hidden = false;
         if(data.address) {
             const match = /^\[?"?(.+?)"?]?$/.exec(data.address);
             if(match) {

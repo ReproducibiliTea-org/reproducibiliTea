@@ -1,9 +1,10 @@
 'use strict';
 
 const Diacritics = require('diacritic');
+const { KC_USERNAME_REGEX } = require('./kcworks');
 
 const OPTIONAL_FIELDS = [
-    'www', 'twitter', 'description', 'zoteroUser',
+    'www', 'twitter', 'description', 'zoteroUser', 'kcUser',
     'signup', 'uniWWW', 'osf', 'adminNote'
 ];
 
@@ -82,6 +83,9 @@ function checkData(data) {
     }
     if (!/^[0-9]*$/i.test(data.zoteroUser || '')) {
         return `The Zotero username ("${data.zoteroUser}") contains invalid characters.`;
+    }
+    if (data.kcUser && !KC_USERNAME_REGEX.test(data.kcUser)) {
+        return `The Knowledge Commons username ("${data.kcUser}") contains invalid characters.`;
     }
     if (!/\S+@\S+/i.test(data.email)) {
         return `The email address supplied("${data.email}") appears invalid.`;

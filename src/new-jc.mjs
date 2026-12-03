@@ -6,12 +6,14 @@ import jcIntegrations from './lib/jc-integrations.js';
 import tokens from './lib/tokens.js';
 import mailer from './lib/mailer.js';
 import envDiagnostics from './lib/env-diagnostics.js';
+import kcworksLib from './lib/kcworks.js';
 
 const { cleanData, checkData, checkCreationLimits } = jcValidation;
 const { callGitHub, formatResponses, saveDraft } = jcIntegrations;
 const { signToken, verifyToken } = tokens;
 const { sendEmail } = mailer;
 const { logMisconfigured } = envDiagnostics;
+const { callKCWorks } = kcworksLib;
 
 const CONFIRM_TOKEN_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 
@@ -70,9 +72,12 @@ async function handleEdit(data, rawEditToken) {
         return new Response(formatResponses({ check: { title: 'Data check', status: 'Error', details: [check] } }), { status: 400 });
     }
 
-    const github = await callGitHub(data, null, { editToken: result.payload });
-    console.log(JSON.stringify({ event: 'new_jc_edit_committed', jcid: data.jcid, status: github.status }));
-    return new Response(formatResponses({ github }), { status: 200 });
+    // Entering a KC username on an edit is how existing JCs opt in: it creates
+    // the subcollection if there isn't one yet, and invites that user either way.
+    const kcworks = await callKCWorks(data);
+    const github = await callGitHub(data, kcworks ? { kcworks } : null, { editToken: result.payload });
+    console.log(JSON.stringify({ event: 'new_jc_edit_committed', jcid: data.jcid, status: github.status, kcworks: kcworks?.status }));
+    return new Response(formatResponses({ github, ...(kcworks ? { kcworks } : {}) }), { status: 200 });
 }
 
 async function handleCreationRequest(data, sandbox) {
