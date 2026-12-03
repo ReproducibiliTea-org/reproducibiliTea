@@ -54,3 +54,16 @@ test('resolveState: transient error on the public-repo check does not read as re
     nextResponses = [{ ok: false, status: 404 }, { ok: false, status: 404 }, { ok: false, status: 500, statusText: 'Server Error' }];
     await assert.rejects(() => resolveState('foo'));
 });
+
+const { setFrontmatterField } = require('./jc-review-state');
+const fmBody = '---\n\njcid: x\nzotero: ""\nkcworks: ""\n\n---\n\ndesc\n';
+
+test('setFrontmatterField fills an empty key in place', () => {
+    const out = setFrontmatterField(setFrontmatterField(fmBody, 'zotero', 'ABCD1234'), 'kcworks', 'reproducibilitea-x');
+    assert.equal(out, '---\n\njcid: x\nzotero: ABCD1234\nkcworks: reproducibilitea-x\n\n---\n\ndesc\n');
+});
+
+test('setFrontmatterField adds a missing key and ignores empty values', () => {
+    assert.match(setFrontmatterField('---\n\njcid: x\n---\n', 'kcworks', 's'), /^---\n\nkcworks: s\njcid: x/);
+    assert.equal(setFrontmatterField(fmBody, 'zotero', null), fmBody);
+});

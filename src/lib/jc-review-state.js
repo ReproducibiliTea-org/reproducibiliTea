@@ -54,4 +54,17 @@ async function fetchLive(jcid) {
     return { exists: true, title: fm ? YAML.parse(fm[1]).title : jcid };
 }
 
-module.exports = { resolveState, PENDING_DIR, IGNORED_DIR, ACTIVE_DIR };
+/**
+ * Set a plain (slug/id) frontmatter value, replacing the key's line if it has
+ * one. No-op for an empty value, so a failed integration leaves the file as is.
+ */
+function setFrontmatterField(body, key, value) {
+    if (!value) return body;
+    const line = new RegExp(`^${key}:.*$`, 'm');
+    return line.test(body)
+        ? body.replace(line, `${key}: ${value}`)
+        : body.replace(/^---\s*\n/, `---\n\n${key}: ${value}\n`);
+}
+
+module.exports = {
+    setFrontmatterField, resolveState, PENDING_DIR, IGNORED_DIR, ACTIVE_DIR };

@@ -164,7 +164,14 @@ async function callGitHub(data, results, opts = {}) {
                             const body = Buffer.from(f.content, 'base64').toString('utf8');
                             const osf = /^osf: "?(.*)"?$/m.exec(body);
                             const zotero = /^zotero: "?(.*)"?$/m.exec(body);
-                            results = { osf: { osfRepoId: osf ? osf[1] : null }, zotero: { zoteroCollectionId: zotero ? zotero[1] : null } };
+                            const kcworks = /^kcworks: "?(.*?)"?$/m.exec(body);
+                            results = {
+                                ...results,
+                                osf: { osfRepoId: osf ? osf[1] : null },
+                                zotero: { zoteroCollectionId: zotero ? zotero[1] : null },
+                                // a collection set up during this edit wins over the stored one
+                                kcworks: { kcworksSlug: results?.kcworks?.kcworksSlug || (kcworks ? kcworks[1] : '') }
+                            };
                             sha = f.sha;
                         });
                     break;
@@ -187,11 +194,12 @@ async function callGitHub(data, results, opts = {}) {
         'host-org-url': data.uniWWW,
         osf: results?.osf?.osfRepoId ?? data.osf ?? '',
         zotero: results?.zotero?.zoteroCollectionId ?? '',
+        kcworks: results?.kcworks?.kcworksSlug ?? '',
         // Slack/Zotero collection creation now happen at admin-approval time, not
-        // here — the pending file carries zoteroUser through so doApprove can
-        // still add the organiser to the Zotero group. Stripped before the file
+        // here — the pending file carries zoteroUser/kcUser through so doApprove
+        // can still add the organiser to Zotero and KCWorks. Stripped before the file
         // goes public (see doApprove in new-jc_approve.mjs).
-        ...(dir === '_pending-journal-clubs' ? { 'zotero-user': data.zoteroUser || '' } : {}),
+        ...(dir === '_pending-journal-clubs' ? { 'zotero-user': data.zoteroUser || '', 'kc-user': data.kcUser || '' } : {}),
         website: data.www,
         twitter: data.twitter,
         signup: data.signup,

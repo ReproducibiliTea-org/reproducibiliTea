@@ -255,6 +255,21 @@ ul {
 .geolocation button {
     width: 3em;
 }
+.kc-user {
+    display: flex;
+    flex-wrap: wrap;
+}
+.kc-user input {
+    flex: 1;
+    width: auto;
+}
+.kc-user button {
+    width: auto;
+}
+.kc-user #kcUserStatus {
+    flex-basis: 100%;
+    margin: .25em 0 0;
+}
 
 /* Edit JC modal */
 #LoadingModal {

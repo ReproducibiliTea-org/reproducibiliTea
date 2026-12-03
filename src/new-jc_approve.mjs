@@ -7,6 +7,7 @@ import envDiagnostics from './lib/env-diagnostics.js';
 import githubRepos from './lib/github-repos.js';
 import jcIntegrations from './lib/jc-integrations.js';
 import reviewState from './lib/jc-review-state.js';
+import kcworksLib from './lib/kcworks.js';
 
 const { verifyToken } = tokens;
 const { sendEmail } = mailer;
@@ -14,7 +15,8 @@ const { escapeHtml } = htmlEscape;
 const { logMisconfigured } = envDiagnostics;
 const { repoConfig } = githubRepos;
 const { callSlack, callZotero, formatResponses, deleteConfirmResult } = jcIntegrations;
-const { resolveState, IGNORED_DIR, ACTIVE_DIR } = reviewState;
+const { resolveState, IGNORED_DIR, ACTIVE_DIR, setFrontmatterField } = reviewState;
+const { callKCWorks } = kcworksLib;
 
 const REVIEW_PAGE = 'https://reproducibiliTea.org/jc-review.html';
 const STATUS_PAGE = 'https://reproducibiliTea.org/jc-review-status.html';
@@ -123,16 +125,24 @@ async function cleanupConfirmResult(jcid, event) {
 async function doApprove(jcid, file, message) {
     const to = [file.frontmatter.contact, ...(file.frontmatter['additional-contact'] || [])].filter(Boolean);
 
-    // Slack invite + Zotero collection creation happen now, at approval, not at
-    // confirm time — a pending request that's rejected or ignored never touches
-    // either. `zotero-user` only ever lived on the pending file to carry this
-    // through; it's stripped before the file goes public.
-    const jcData = { name: file.frontmatter.title, zoteroUser: file.frontmatter['zotero-user'] || '' };
-    const [slack, zotero] = await Promise.all([callSlack(jcData), callZotero(jcData)]);
+    // Slack invite + Zotero/KCWorks collection creation happen now, at approval,
+    // not at confirm time — a pending request that's rejected or ignored never
+    // touches any of them. `zotero-user`/`kc-user` only ever lived on the pending
+    // file to carry this through; they're stripped before the file goes public.
+    const jcData = {
+        jcid,
+        name: file.frontmatter.title,
+        zoteroUser: file.frontmatter['zotero-user'] || '',
+        kcUser: file.frontmatter['kc-user'] || ''
+    };
+    const [slack, zotero, kcworks] = await Promise.all([callSlack(jcData), callZotero(jcData), callKCWorks(jcData)]);
 
-    const activeBody = file.body
+    let activeBody = file.body
         .replace(/^ignored: true\n/m, '')
-        .replace(/^zotero-user:.*\n/m, '');
+        .replace(/^zotero-user:.*\n/m, '')
+        .replace(/^kc-user:.*\n/m, '');
+    activeBody = setFrontmatterField(activeBody, 'zotero', zotero.zoteroCollectionId);
+    activeBody = setFrontmatterField(activeBody, 'kcworks', kcworks?.kcworksSlug);
     try {
         await putFile(`${ACTIVE_DIR}/${jcid}.md`, activeBody, null, `Approve ${jcid}.md`, 'public');
         await deleteFile(`${file.dir}/${jcid}.md`, file.sha, `Approve ${jcid}.md (remove from pending)`, 'pending');
@@ -149,7 +159,7 @@ async function doApprove(jcid, file, message) {
             apiKey: process.env.MAILGUN_API_KEY, domain: process.env.MAILGUN_DOMAIN, from: process.env.FROM_EMAIL_ADDRESS,
             to: to.join(', '), bcc: process.env.EMAIL_REPORT_TO,
             subject: `Your ReproducibiliTea journal club has been approved: ${file.frontmatter.title}`,
-            html: `<p>Good news — <strong>${escapeHtml(file.frontmatter.title)}</strong> has been approved and is now live.</p>${message ? `<p>${escapeHtml(message)}</p>` : ''}${formatResponses({ slack, zotero })}`
+            html: `<p>Good news — <strong>${escapeHtml(file.frontmatter.title)}</strong> has been approved and is now live.</p>${message ? `<p>${escapeHtml(message)}</p>` : ''}${formatResponses({ slack, zotero, ...(kcworks ? { kcworks } : {}) })}`
         });
     } catch (e) {
         console.log(JSON.stringify({ event: 'new_jc_approve_notify_failed', jcid, error: e.message }));
