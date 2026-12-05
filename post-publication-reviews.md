@@ -56,7 +56,7 @@ See the blog posts by ReproducibiliTea organisers on their experiences with post
 
 In October 2025, we organised two webinars on the topic of peer review and its diversification [(see full programme)](https://docs.google.com/document/d/1xuFoCPYjMzKZ2kpBVBgXHVTPXl8stghAA9e6sVWdaEA/). The video recordings are available on our [YouTube channel](https://www.youtube.com/playlist?list=PL71JDbaBfy83TrUALV3sNQmlMblllftF7).
 
-Visit [our app](https://rpt-rl.netlify.app/) or [OSF folder](https://osf.io/3ed8x/files/osfstorage) to explore related reading lists: [peer review](https://osf.io/3ed8x/files/45hmt), [post-publication reviewing and culture](https://osf.io/3ed8x/files/ynbf4), [error and error correction](https://osf.io/3ed8x/files/gfrch).
+Visit [our app](https://rpt-rl.netlify.app/) or [Knowledge Commons repository](https://works.hcommons.org/collections/reproducibilitea/) to explore related reading lists including: peer review, post-publication reviewing and culture, and error and error correction.
 <br><br><br>
 
 ## Other resources
