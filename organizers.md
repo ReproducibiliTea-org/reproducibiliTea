@@ -17,7 +17,7 @@ Find new and updated ReproducibiliTea materials to download, share, and adapt in
 - Our [reading lists <sup><i class="fas fa-external-link-square-alt" aria-hidden="true"></i></sup>](https://rpt-rl.netlify.app/) on many Open Research topics
 - And much much more ...
 
-Ready to get started? [Register your journal club](/join-reproducibiliTea.html) — the form automatically adds you to our list of journal clubs, creates you a page on the website, initialises an OSF repository for you, and invites you to the Slack workspace. Got questions first? Email us at [{{ site.email }}](mailto:{{ site.email }}).
+Ready to get started? [Register your journal club](/join-reproducibiliTea.html) — the form automatically adds you to our list of journal clubs, creates a page for your journal club on the website, and invites you to the Slack workspace. You will also have the option to create a subcollection for your club on our [Knowledge Commons page](https://works.hcommons.org/collections/reproducibilitea/browse). Got questions first? Email us at [{{ site.email }}](mailto:{{ site.email }}).
 
 ## Tools for organizers
 
