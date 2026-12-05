@@ -9,7 +9,7 @@ permalink: /organizers/
 Do it! It's a low commitment, fun and flexible way to start spreading Open Research ideas in your department. It allows you to learn the fundamentals together with the people you work with, making it easier to implement new ideas and practices.
 We also have an active Slack community where ReproducibiliTea organizers support each other.
 
-Find new and updated ReproducibiliTea materials to download, share, and adapt in the [ReproducibiliTea Global collection on Knowledge Commons](https://works.hcommons.org/collections/reproducibilitea-global/?q=&l=list&p=1&s=10&sort=newest) (older files remain available in the [OSF archive](https://osf.io/3qrj6/wiki/home/)). Materials include:
+Find new and updated ReproducibiliTea materials to download, share, and adapt in the [ReproducibiliTea Global collection on Knowledge Commons](https://works.hcommons.org/collections/reproducibilitea/) (older files remain available in the [OSF archive](https://osf.io/3qrj6/wiki/home/)). Materials include:
 - A welcome letter telling you more about ReproducibiliTea
 - The ReproducibiliTea Logo
 - Various ReproducibiliTea poster templates
