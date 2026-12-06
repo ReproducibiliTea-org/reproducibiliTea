@@ -15,8 +15,7 @@ Below are some guides and resources to get started.
 <br><br><br>
 ## How to review
 
-
-Principles and examples for preprint reviews or comments: [ASAPbio - Fast Principles](https://asapbio.org/focus-areas/peer-review/fast-principles/) | [OSF](https://osf.io/9wdcq)
+Principles and examples for preprint reviews or comments: [ASAPbio - Fast Principles](https://asapbio.org/focus-areas/peer-review/fast-principles/) / [OSF](https://osf.io/9wdcq)
 
 Early career researchers guide to reviewing: [ECR Reviewers Platform](https://ecr-reviewers.gitlab.io/guide/)
 
