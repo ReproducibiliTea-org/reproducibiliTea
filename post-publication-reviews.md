@@ -52,7 +52,7 @@ Send us an email at [reproducibilitea@gmail.com](mailto:reproducibilitea@gmail.c
 
 [See our blog post](https://reproducibilitea.org/jc/2025/11/07/post-publication-reviewing) for more info about the project.
 
-See the blog posts by ReproducibiliTea organisers on their experiences with post-publication reviewing: [[blog post 1](https://reproducibilitea.org/jc/2025/11/17/post-publication-reviewing-kings)] [[blog post 2](https://reproducibilitea.org/jc/2025/11/19/post-publication-reviewing-bioclues-and-babraham)] [[blog post 3](https://reproducibilitea.org/jc/2025/11/21/post-publication-reviewing-reflections)]
+See the blog posts by ReproducibiliTea organisers on their experiences with post-publication reviewing: [[blog post 1](https://reproducibilitea.org/jc/2025/11/17/post-publication-reviewing-kings)] [[blog post 2](https://reproducibilitea.org/jc/2025/11/19/post-publication-reviewing-bioclues-and-babraham)] [[blog post 3](https://reproducibilitea.org/jc/2025/11/21/post-publication-reviewing-reflections)] [[blog post 4](https://reproducibilitea.org/jc/2026/10/13/post-publication-review-as-a-digital-colloquium)] [[blog post 5](https://reproducibilitea.org/jc/2026/11/06/post-publication-reviewing-reflections-on-investigating-post-publication-critique-systems-and-barriers-in-psychology-journals)] [[blog post 6](https://reproducibilitea.org/jc/2026/11/26/our-dataset-does-not-contain-eeg-data)]
 
 In October 2025, we organised two webinars on the topic of peer review and its diversification [(see full programme)](https://docs.google.com/document/d/1xuFoCPYjMzKZ2kpBVBgXHVTPXl8stghAA9e6sVWdaEA/). The video recordings are available on our [YouTube channel](https://www.youtube.com/playlist?list=PL71JDbaBfy83TrUALV3sNQmlMblllftF7).
 
