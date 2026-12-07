@@ -17,7 +17,8 @@ const KC_USERNAME_REGEX = /^[a-zA-Z][a-zA-Z0-9_-]{2,255}$/;
 const KC_GROUP_URL = 'https://hcommons.org/groups/reproducibilitea/';
 
 function config() {
-    // KCWORKS_PARENT_ID may be the main collection's slug or UUID (KCWorks resolves either).
+    // KCWORKS_PARENT_ID may be the main collection's slug or UUID; a slug is
+    // resolved to the UUID before use, since join-request only accepts UUIDs.
     const { KCWORKS_API = 'https://works.hcommons.org/api', KCWORKS_TOKEN, KCWORKS_PARENT_ID = 'reproducibilitea' } = process.env;
     return { api: KCWORKS_API, token: KCWORKS_TOKEN, parentId: KCWORKS_PARENT_ID };
 }
@@ -71,6 +72,16 @@ async function findCollection(slug) {
     return (await res.json()).id;
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function parentUuid() {
+    const { parentId } = config();
+    if (UUID_REGEX.test(parentId)) return parentId;
+    const id = await findCollection(parentId);
+    if (!id) throw new Error(`Main collection "${parentId}" not found.`);
+    return id;
+}
+
 /**
  * Get the JC's subcollection, creating it under the main collection if needed.
  * Looking it up first makes this safe to re-run after a partial failure.
@@ -83,7 +94,8 @@ async function ensureCollection(jcid, name) {
 
     // A join-request carrying a new community creates it and links it in one
     // call; it's auto-accepted because our account owns both sides.
-    const res = await kc(`/communities/${config().parentId}/actions/join-request`, {
+    const parentId = await parentUuid();
+    const res = await kc(`/communities/${parentId}/actions/join-request`, {
         method: 'POST',
         body: { community: { title: `ReproducibiliTea ${name}`, slug } }
     });

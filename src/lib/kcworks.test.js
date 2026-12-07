@@ -4,7 +4,7 @@ const { lookupUser, callKCWorks, collectionSlug } = require('./kcworks');
 
 process.env.KCWORKS_API = 'https://kc.test/api';
 process.env.KCWORKS_TOKEN = 'tok';
-process.env.KCWORKS_PARENT_ID = 'parent-uuid';
+process.env.KCWORKS_PARENT_ID = '11111111-2222-3333-4444-555555555555';
 
 const ME = { id: '65554', username: 'mdjaquiery', profile: { display_name: 'Jaquiery, Matt' } };
 
@@ -66,7 +66,7 @@ test('callKCWorks creates a missing subcollection under the parent, then invites
     const calls = stubFetch(t, {
         [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
         'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
-        'POST /communities/parent-uuid/actions/join-request': () => { created = true; return [201, {}]; },
+        'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': () => { created = true; return [201, {}]; },
         'POST /communities/child-uuid/invitations': [204, {}]
     });
 
@@ -109,7 +109,7 @@ test('callKCWorks reports a failed collection creation as an error', async t => 
     stubFetch(t, {
         [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
         'GET /communities/reproducibilitea-oxford': [404, {}],
-        'POST /communities/parent-uuid/actions/join-request': [403, { message: 'nope' }]
+        'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': [403, { message: 'nope' }]
     });
     const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
     assert.equal(out.status, 'Error');
@@ -120,11 +120,27 @@ test('callKCWorks includes KCWorks field errors in the report', async t => {
     stubFetch(t, {
         [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
         'GET /communities/reproducibilitea-oxford': [404, {}],
-        'POST /communities/parent-uuid/actions/join-request': [400, {
+        'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': [400, {
             message: 'A validation error occurred.',
             errors: [{ field: 'community.slug', messages: ['A community with this identifier already exists.'] }]
         }]
     });
     const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
     assert.match(out.details.join(' '), /community\.slug: A community with this identifier already exists\./);
+});
+
+test('callKCWorks resolves a parent slug to its UUID before the join-request', async t => {
+    process.env.KCWORKS_PARENT_ID = 'reproducibilitea';
+    t.after(() => { process.env.KCWORKS_PARENT_ID = '11111111-2222-3333-4444-555555555555'; });
+    let created = false;
+    const calls = stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea': [200, { id: '11111111-2222-3333-4444-555555555555' }],
+        'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
+        'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': () => { created = true; return [201, {}]; },
+        'POST /communities/child-uuid/invitations': [201, {}]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Okay');
+    assert.ok(calls.some(c => c.key === 'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request'));
 });

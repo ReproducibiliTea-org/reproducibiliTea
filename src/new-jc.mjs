@@ -76,7 +76,7 @@ async function handleEdit(data, rawEditToken) {
     // the subcollection if there isn't one yet, and invites that user either way.
     const kcworks = await callKCWorks(data);
     const github = await callGitHub(data, kcworks ? { kcworks } : null, { editToken: result.payload });
-    console.log(JSON.stringify({ event: 'new_jc_edit_committed', jcid: data.jcid, status: github.status, kcworks: kcworks?.status }));
+    console.log(JSON.stringify({ event: 'new_jc_edit_committed', jcid: data.jcid, status: github.status, kcworks: kcworks?.status, ...(kcworks && kcworks.status !== 'Okay' ? { kcworksError: kcworks.details.join('; ') } : {}) }));
     return new Response(formatResponses({ github, ...(kcworks ? { kcworks } : {}) }), { status: 200 });
 }
 
