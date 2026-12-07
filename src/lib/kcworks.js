@@ -34,7 +34,12 @@ async function kc(path, { method = 'GET', body } = {}) {
 
 async function failure(res) {
     let reason = '';
-    try { reason = (await res.json()).message || ''; } catch (e) { /* no JSON body */ }
+    try {
+        const body = await res.json();
+        // InvenioRDM puts the useful part of a 400 in `errors`, not `message`.
+        const fields = (body.errors || []).map(e => `${e.field}: ${(e.messages || []).join(' ')}`);
+        reason = [body.message, ...fields].filter(Boolean).join(' ');
+    } catch (e) { /* no JSON body */ }
     return new Error(`KCWorks responded ${res.status}${reason ? `: ${reason}` : ''}`);
 }
 

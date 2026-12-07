@@ -150,7 +150,11 @@ async function doApprove(jcid, file, message) {
         console.log(JSON.stringify({ event: 'new_jc_approve_failed', jcid, error: e.message }));
         return redirectTo(STATUS_PAGE, { status: 'approve-failed', jcid, title: file.frontmatter.title, reason: e.message });
     }
-    console.log(JSON.stringify({ event: 'new_jc_approved', jcid }));
+    console.log(JSON.stringify({
+        event: 'new_jc_approved', jcid,
+        slack: slack?.status, zotero: zotero?.status, kcworks: kcworks?.status,
+        ...(kcworks && kcworks.status !== 'Okay' ? { kcworksError: kcworks.details.join('; ') } : {})
+    }));
     await cleanupConfirmResult(jcid, 'new_jc_approve_confirm_result_cleanup_failed');
 
     const params = { status: 'approved', jcid, title: file.frontmatter.title };

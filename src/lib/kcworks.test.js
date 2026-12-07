@@ -115,3 +115,16 @@ test('callKCWorks reports a failed collection creation as an error', async t => 
     assert.equal(out.status, 'Error');
     assert.equal(out.kcworksSlug, undefined);
 });
+
+test('callKCWorks includes KCWorks field errors in the report', async t => {
+    stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': [404, {}],
+        'POST /communities/parent-uuid/actions/join-request': [400, {
+            message: 'A validation error occurred.',
+            errors: [{ field: 'community.slug', messages: ['A community with this identifier already exists.'] }]
+        }]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.match(out.details.join(' '), /community\.slug: A community with this identifier already exists\./);
+});
