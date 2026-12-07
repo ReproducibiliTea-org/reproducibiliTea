@@ -17,7 +17,7 @@ function stubFetch(t, routes) {
     const calls = [];
     t.mock.method(globalThis, 'fetch', async (url, opts = {}) => {
         const key = `${opts.method || 'GET'} ${url.replace('https://kc.test/api', '')}`;
-        calls.push({ key, body: opts.body && JSON.parse(opts.body), auth: opts.headers?.Authorization });
+        calls.push({ key, body: typeof opts.body === 'string' ? JSON.parse(opts.body) : opts.body, contentType: opts.headers?.['Content-Type'], auth: opts.headers?.Authorization });
         const route = routes[key];
         if (!route) throw new Error(`unexpected fetch: ${key}`);
         const [status, body] = typeof route === 'function' ? route() : route;
@@ -67,10 +67,14 @@ test('callKCWorks creates a missing subcollection under the parent, then invites
         [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
         'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
         'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': () => { created = true; return [201, {}]; },
+        'PUT /communities/child-uuid/logo': [200, {}],
         'POST /communities/child-uuid/invitations': [204, {}]
     });
 
     const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    const logo = calls.find(c => c.key === 'PUT /communities/child-uuid/logo');
+    assert.equal(logo.contentType, 'application/octet-stream');
+    assert.deepEqual([...logo.body.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'logo is a PNG');
 
     assert.equal(out.status, 'Okay', out.details.join('\n'));
     assert.equal(out.kcworksSlug, 'reproducibilitea-oxford');
@@ -149,9 +153,25 @@ test('callKCWorks resolves a parent slug to its UUID before the join-request', a
         'GET /communities/reproducibilitea': [200, { id: '11111111-2222-3333-4444-555555555555' }],
         'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
         'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': () => { created = true; return [201, {}]; },
+        'PUT /communities/child-uuid/logo': [200, {}],
         'POST /communities/child-uuid/invitations': [201, {}]
     });
     const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
     assert.equal(out.status, 'Okay');
+    assert.equal(out.details.some(d => /picture/.test(d)), false);
     assert.ok(calls.some(c => c.key === 'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request'));
+});
+
+test('callKCWorks still reports success when only the collection picture fails', async t => {
+    let created = false;
+    stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': () => created ? [200, { id: 'child-uuid' }] : [404, {}],
+        'POST /communities/11111111-2222-3333-4444-555555555555/actions/join-request': () => { created = true; return [201, {}]; },
+        'PUT /communities/child-uuid/logo': [400, { message: 'File too large.' }],
+        'POST /communities/child-uuid/invitations': [204, {}]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Okay');
+    assert.match(out.details.join(' '), /couldn't set the collection's picture: KCWorks responded 400: File too large/);
 });

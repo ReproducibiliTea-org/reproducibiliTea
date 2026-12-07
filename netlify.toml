@@ -15,3 +15,11 @@
 # does not allow them in netlify.toml for functions.
 # ponytail: per-IP fixed window only, no per-jcid/per-email keying. Upgrade
 # to a Redis-backed per-key limiter if IP limiting proves too coarse.
+
+# Read from disk at runtime by src/lib/kc-logo.js (KCWorks collection pictures).
+[functions]
+  included_files = [
+    "_includes/reproducibiliTea-logo",
+    "src/lib/assets/Montserrat-Bold.ttf",
+    "node_modules/@resvg/resvg-wasm/index_bg.wasm",
+  ]

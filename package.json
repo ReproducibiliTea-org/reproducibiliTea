@@ -7,6 +7,7 @@
     "serve": "netlify dev"
   },
   "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
     "diacritic": "0.0.2",
     "dotenv": "^8.6.0",
     "mailgun.js": "^12.5.0",

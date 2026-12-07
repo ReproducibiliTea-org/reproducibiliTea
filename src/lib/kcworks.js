@@ -1,5 +1,7 @@
 'use strict';
 
+const { renderCollectionLogo } = require('./kc-logo');
+
 /**
  * Knowledge Commons Works (KCWorks, InvenioRDM) integration: each JC gets a
  * subcollection under the main ReproducibiliTea collection, and the organiser
@@ -23,12 +25,16 @@ function config() {
     return { api: KCWORKS_API, token: KCWORKS_TOKEN, parentId: KCWORKS_PARENT_ID };
 }
 
-async function kc(path, { method = 'GET', body } = {}) {
+async function kc(path, { method = 'GET', body, raw } = {}) {
     const { api, token } = config();
     const res = await fetch(`${api}${path}`, {
         method,
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-        ...(body ? { body: JSON.stringify(body) } : {})
+        headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': raw ? 'application/octet-stream' : 'application/json',
+            Accept: 'application/json'
+        },
+        ...(raw ? { body: raw } : body ? { body: JSON.stringify(body) } : {})
     });
     return res;
 }
@@ -105,6 +111,11 @@ async function ensureCollection(jcid, name) {
     return { id, created: true };
 }
 
+async function setLogo(collectionId, name) {
+    const res = await kc(`/communities/${collectionId}/logo`, { method: 'PUT', raw: await renderCollectionLogo(name) });
+    if (!res.ok) throw await failure(res);
+}
+
 async function inviteManager(collectionId, userId, name) {
     const res = await kc(`/communities/${collectionId}/invitations`, {
         method: 'POST',
@@ -154,6 +165,14 @@ async function callKCWorks(data) {
         const { id, created } = await ensureCollection(data.jcid, data.name);
         out.kcworksSlug = slug;
         out.details.push(`${created ? 'Created' : 'Found'} your collection at <a href="${link}" target="_blank">${link}</a>.`);
+        if (created) {
+            // Cosmetic: a failure here is only worth a note, not a warning.
+            try {
+                await setLogo(id, data.name);
+            } catch (e) {
+                out.details.push(`(We couldn't set the collection's picture: ${e.message}.)`);
+            }
+        }
         if (await inviteManager(id, user.id, data.name)) {
             out.details.push(`Invited ${user.displayName} (${data.kcUser}) to manage it. Please accept the invitation from your Knowledge Commons Works requests inbox within 30 days.`);
         } else {
