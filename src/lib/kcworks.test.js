@@ -97,12 +97,23 @@ test('callKCWorks reports a failed invite as a warning but keeps the collection 
     stubFetch(t, {
         [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
         'GET /communities/reproducibilitea-oxford': [200, { id: 'child-uuid' }],
-        'POST /communities/child-uuid/invitations': [400, { message: 'already a member' }]
+        'POST /communities/child-uuid/invitations': [403, { message: 'Permission denied.' }]
     });
     const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
     assert.equal(out.status, 'Warning');
     assert.equal(out.kcworksSlug, 'reproducibilitea-oxford');
-    assert.match(out.details.join(' '), /already a member/);
+    assert.match(out.details.join(' '), /Permission denied/);
+});
+
+test('callKCWorks treats an existing member or pending invite as fine', async t => {
+    stubFetch(t, {
+        [userSearch('mdjaquiery')]: [200, { hits: { hits: [ME] } }],
+        'GET /communities/reproducibilitea-oxford': [200, { id: 'child-uuid' }],
+        'POST /communities/child-uuid/invitations': [400, { message: 'A member was already added or invited.' }]
+    });
+    const out = await callKCWorks({ jcid: 'oxford', name: 'Oxford', kcUser: 'mdjaquiery' });
+    assert.equal(out.status, 'Okay');
+    assert.match(out.details.join(' '), /already a member of it or has a pending invitation/);
 });
 
 test('callKCWorks reports a failed collection creation as an error', async t => {

@@ -114,7 +114,12 @@ async function inviteManager(collectionId, userId, name) {
             message: `You've been invited to manage the ReproducibiliTea ${name} collection on Knowledge Commons Works.`
         }
     });
-    if (!res.ok) throw await failure(res);
+    if (res.ok) return true;
+    // Re-submitting an edit with the same username, or inviting the account
+    // that owns the collections, lands here: nothing to do.
+    const err = await failure(res);
+    if (res.status === 400 && /already (added|invited|a member)/i.test(err.message)) return false;
+    throw err;
 }
 
 /**
@@ -149,8 +154,11 @@ async function callKCWorks(data) {
         const { id, created } = await ensureCollection(data.jcid, data.name);
         out.kcworksSlug = slug;
         out.details.push(`${created ? 'Created' : 'Found'} your collection at <a href="${link}" target="_blank">${link}</a>.`);
-        await inviteManager(id, user.id, data.name);
-        out.details.push(`Invited ${user.displayName} (${data.kcUser}) to manage it. Please accept the invitation from your Knowledge Commons Works requests inbox within 30 days.`);
+        if (await inviteManager(id, user.id, data.name)) {
+            out.details.push(`Invited ${user.displayName} (${data.kcUser}) to manage it. Please accept the invitation from your Knowledge Commons Works requests inbox within 30 days.`);
+        } else {
+            out.details.push(`${user.displayName} (${data.kcUser}) is already a member of it or has a pending invitation.`);
+        }
         out.details.push(`Please also join the <a href="${KC_GROUP_URL}" target="_blank">ReproducibiliTea group on Knowledge Commons</a>.`);
     } catch (e) {
         out.status = out.kcworksSlug ? 'Warning' : 'Error';
