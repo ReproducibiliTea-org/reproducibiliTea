@@ -144,13 +144,6 @@ function checkForm(e, allowEmpty = false) {
         markBad(elm, "Field contains invalid characters.");
     }
 
-    elm = form.querySelector('#osf');
-    if(elm && !/^\s*(?:https?:\/\/osf.io\/)?([0-9a-z]+)\/?\s*$/i.test(elm.value) &&
-        elm.value) {
-        okay = false;
-        markBad(elm, "Field contains invalid characters.");
-    }
-
     elm = form.querySelector('#zoteroUser');
     if(elm && !/^\s*[0-9]+\s*$/i.test(elm.value) && !(!elm.value)) {
         okay = false;

@@ -31,7 +31,7 @@
             {% endif %}
 
             {% if jc.osf and jc.osf != "" and jc.osf != "null" %}
-            <div class="icon-item" title="OSF repository"><i class="ai ai-osf"></i> <a href="https://osf.io/{{ jc.osf }}/">osf.io/{{ jc.osf }}</a></div>
+            <div class="icon-item" title="OSF repository"><i class="ai ai-osf"></i> <a href="https://osf.io/{{ jc.osf }}/">osf.io/{{ jc.osf }}</a> <small>(<a href="https://www.cos.io/osf-changes" title="OSF projects are going read-only">read-only</a>)</small></div>
             {% endif %}
 
             {% if jc.zotero and jc.zotero != "" and jc.zotero != "null" %}

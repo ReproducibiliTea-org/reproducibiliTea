@@ -33,7 +33,8 @@ layout: default
                         OSF <sup><i class="fas fa-external-link-square-alt"></i></sup></a>
                 </td>
                 <td>
-                    <p>The Open Science Framework (OSF) provides storage for various kinds of files. We have a main <a href="https://osf.io/3qrj6/" target="_blank">ReproducibiliTea project <sup><i class="fas fa-external-link-square-alt"></i></sup></a>. If your journal club already has (or wants) its own OSF repository, you can link it in Step 3 — we no longer create one automatically.</p>
+                    <p>The Open Science Framework (OSF) provides storage for various kinds of files. We have a main <a href="https://osf.io/3qrj6/" target="_blank">ReproducibiliTea project <sup><i class="fas fa-external-link-square-alt"></i></sup></a>.</p>
+                    <p><strong>Note:</strong> OSF has stopped creating new projects and existing projects are going read-only, so we no longer link journal club OSF repositories. See <a href="https://www.cos.io/osf-changes" target="_blank">the OSF announcement <sup><i class="fas fa-external-link-square-alt"></i></sup></a>. New materials should go on Knowledge Commons instead.</p>
                 </td>
             </tr>
             <tr>
@@ -155,20 +156,6 @@ layout: default
                         </div>
                     </div>
                     <input type="text" id="twitter" name="twitter" placeholder="@AcademiaRpT" />
-                </div>
-
-                <div class="row">
-                    <div class="labels">
-                        <label for="osf">JC <a href="https://osf.io/">OSF</a> Repository</label>
-                        <div class="label-details">
-                            <p>If you already have an OSF repository, and <strong>don't want us to create a new one for you</strong>, put in the OSF link here. You need only put the specific repository bit of the URL here (e.g. 'cfby7'), but you can also paste the whole URL if you like.</p>
-                            <ul>
-                                <li class="public">This will be displayed publicly.</li>
-                                <li class="is-mandatory">This field is optional.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <input type="text" id="osf" name="osf" placeholder="https://osf.io/cfby7/" />
                 </div>
 
                 <div class="row">
@@ -700,8 +687,6 @@ You might want to describe what you hope to achieve, how often you plan to meet,
             form.querySelector('#www').value = data.website;
         if(data.twitter)
             form.querySelector('#twitter').value = data.twitter;
-        if(data.osf)
-            form.querySelector('#osf').value = data.osf;
         if(data.signup)
             form.querySelector('#signup').value = data.signup;
         if(data.kcworks && !/^\W*$/.test(data.kcworks))
