@@ -26,11 +26,11 @@ So please use it, share it with your students and colleagues, and help us improv
 
 
 
-<br/>
+<br>
 *About the author:*
-<br/>
+<br>
 *Rachel Heyard, Center for Reproducible Science and Research Synthesis, University of Zurich | [https://www.linkedin.com/in/rachel-heyard/](https://www.linkedin.com/in/rachel-heyard/) | [http://rachelheyard.com/](http://rachelheyard.com/)*
-<br/><br/><br/>
+<br><br><br><br>
 
 
 See also the video recording of the presentation by Rachel Heyard - Lessons learned from two early career reviewer workshops
