@@ -29,7 +29,7 @@ So please use it, share it with your students and colleagues, and help us improv
 <br>
 *About the author:*
 <br>
-*Rachel Heyard, Center for Reproducible Science and Research Synthesis, University of Zurich | [https://www.linkedin.com/in/rachel-heyard/](https://www.linkedin.com/in/rachel-heyard/) | [http://rachelheyard.com/](http://rachelheyard.com/)*
+*Rachel Heyard, Center for Reproducible Science and Research Synthesis, University of Zurich, [https://www.linkedin.com/in/rachel-heyard/](https://www.linkedin.com/in/rachel-heyard/) , [http://rachelheyard.com/](http://rachelheyard.com/)*
 <br><br><br><br>
 
 
