@@ -19,7 +19,7 @@ Examples of collaborations started by ReproducibiliTea journal clubs:
 * [UCL/UNIL ReproducibiliTea](https://sites.google.com/view/reproducibilitea-ucl/home?authuser=0) - a  joint journal club by organisers from the University of Lausanne and University College London
 * [ReproducibiliTea DiPSCo](https://sites.google.com/unitn.it/reproducibilitea/home?authuser=0) - a joint journal club in 2024 by organisers from the University of Trento and Adolfo Ibáñez University
 * [ReproducibiliTea UniBasel & ReproducibiliTea Zurich](https://crsuzh.pages.uzh.ch/how-we-work/how_we_work/reproducibiliTea.html)
-* [ReproducibiliTea Copenhagen & ReproducibiliTea Lund Biomedicine](https://www.linkedin.com/feed/update/urn:li:activity:7460258137955086336/)
+* [ReproducibiliTea Copenhagen & ReproducibiliTea Lund Biomedicine](https://www.linkedin.com/feed/update/urn:li:activity:7460258137955086336/) / [more info](https://lnkd.in/p/dbPDQ-vF)
 * [ReproducibiliTea Bordeaux & FORRT](https://docs.google.com/document/d/1JvTo4kGFNtgCJrqgBcGV17bdEHGKWkwONrNQUMVH478/) - “Mapping Open Science in Neuroscience”
 * [Society for Open Science and student organisations](https://stowarzyszenieotwartejnauki.pl/reproducibilitea-nauka-w-kryzysie/)
 
